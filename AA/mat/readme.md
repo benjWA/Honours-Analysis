@@ -1,2 +1,1 @@
-This is where I am storing the Matlab scripts that are used to run AA as a multi vector problem in ACCESS-ESM1.5 
-These are desgined to be run by the bash scripts do_anderson_S_2.sh an begin_anderson_S_2.sh.
+These scripts are ddesigned to work in Co-ordination with the Matlab Anderson Acceleration alogorithm that originates from Khatiwala 2023 (https://doi.org/10.1029/2022MS003447). They are based on work done by David Hutchinson to implement Anderson Acceleration to WOMBAT in ACCESS-ESM 1.5. The chief difference between them and that Implementation is that they split AA into a Multivector problem rather than a single biogeochemistry vector. 
