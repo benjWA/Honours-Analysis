@@ -4,7 +4,7 @@
 #PBS -l walltime=0:30:00
 #PBS -l ncpus=1
 #PBS -l mem=32GB
-#PBS -l storage=gdata/hh5+gdata/y99+scratch/y99+gdata/vk83
+#PBS -l storage=gdata/xp65+gdata/y99+scratch/y99+gdata/vk83
 #PBS -l wd
 #PBS -j oe
 #PBS -l software=matlab_unsw
@@ -34,17 +34,6 @@ if [ ${lastdir} = restart510 ]; then
     o2_res=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/o2_res.nc   #Under normal AA they are just overwritten by the g_functions and are then used to overwrite the bgc_restart file  
     phy_res=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/phy_res.nc
     zoo_res=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/zoo_res.nc
-    #Extract tracers
-    ncks -v adic $first $adic_res
-    ncks -v alk $first $alk_res
-    ncks -v caco3 $first $caco3_res
-    ncks -v det $first $det_res
-    ncks -v dic $first $dic_res
-    ncks -v fe $first $fe_res
-    ncks -v no3 $first $no3_res
-    ncks -v o2 $first $o2_res
-    ncks -v phy $first $phy_res
-    ncks -v zoo $first $zoo_res
     #repeat for last
     last=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/restart510/ocean/csiro_bgc.res.nc
     adic_out=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/adic_out.nc
@@ -57,7 +46,20 @@ if [ ${lastdir} = restart510 ]; then
     o2_out=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/o2_out.nc
     phy_out=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/phy_out.nc
     zoo_out=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/zoo_out.nc
+    # #bgc_restart needs to be any restart file other than restart 500, It cannot be restart500 as this will result in a checksum failure (see checksum_rename.m) 
+    bgc_restart=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/restart510/ocean/csiro_bgc.res.nc
     #Extract tracers
+    ncks -v adic $first $adic_res
+    ncks -v alk $first $alk_res
+    ncks -v caco3 $first $caco3_res
+    ncks -v det $first $det_res
+    ncks -v dic $first $dic_res
+    ncks -v fe $first $fe_res
+    ncks -v no3 $first $no3_res
+    ncks -v o2 $first $o2_res
+    ncks -v phy $first $phy_res
+    ncks -v zoo $first $zoo_res
+    # #Extract tracers
     ncks -v adic $last $adic_out
     ncks -v alk $last $alk_out
     ncks -v caco3 $last $caco3_out
@@ -67,16 +69,14 @@ if [ ${lastdir} = restart510 ]; then
     ncks -v no3 $last $no3_out
     ncks -v o2 $last $o2_out
     ncks -v phy $last $phy_out
-    ncks -v zoo $last $zoo_out
-    #bgc_restart needs to be any restart file other than restart 500, It cannot be restart500 as this will result in a checksum failure (see checksum_rename.m) 
-    bgc_restart=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/restart510/ocean/csiro_bgc.res.nc 
+    ncks -v zoo $last $zoo_out 
     cd ${scratchdir}/anderson
-    #Begin acceleration proccess
+    # #Begin acceleration proccess
     module load matlab #only needs to be done once
     module load matlab_licence #only needs to be done once
+    #module load conda/analysis3 #this only needs to be done once
     matlab -nosplash -nojvm -singleCompThread < adic_run.m >> $PBS_JOBID.log #these are what actually get anderson acceleration to run
     sleep 3 
-    module load conda/analysis3 #this only needs to be done once
     cd ${scratchdir}/aa_output/adic_output
     #alk
     cd ${scratchdir}/anderson
@@ -133,7 +133,7 @@ if [ ${lastdir} = restart510 ]; then
     sleep 3
     cd ${scratchdir}/aa_output/zoo_output
     #checksums
-    ##Overwrite bgc
+    # ##Overwrite bgc
     ncks -A -v adic $adic_res $bgc_restart #this takes the accelerated bgc and puts it into the restart file
     ncks -A -v alk $alk_res $bgc_restart
     ncks -A -v caco3 $caco3_res $bgc_restart #note that this happens *after* bgc_restart has had its variables extracted
