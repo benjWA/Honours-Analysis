@@ -17,11 +17,22 @@
 set -e #set e is important as otherwise this script can blast your data
 scratchdir=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa #where our restart files are
 payudir=/home/561/ba0425/ACCESS/S_mis9e_aa #where we payu ect.
+itmax=40
 cd ${scratchdir}
 lastdir=`ls -d restart* | tail -1`
+cd aa_output/adic_output
+lastiter=`ls adic.res_* | tail -1`
+cd ${scratchdir} 
+it=${lastiter: -5:2}
+#If itmax has been reached, exit process.
+if [ ${it} = ${itmax} ]
+    echo It Max Reached, Exiting
+    exit 10
+fi
 # IF model has not completed 10 years, then do nothing.
 # IF model has completed 10 years, Engage acceleration Algorith
 if [ ${lastdir} = restart510 ]; then
+    
     #prep
     first=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/restart500/ocean/csiro_bgc.res.nc
     adic_res=/scratch/y99/ba0425/access-esm/archive/S_mis9e_aa/hold/adic_res.nc
