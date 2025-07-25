@@ -25,7 +25,7 @@ lastiter=`ls adic.res_* | tail -1`
 cd ${scratchdir} 
 it=${lastiter: -5:2}
 #If itmax has been reached, exit process.
-if [ ${it} = ${itmax} ]
+if [ ${it} = ${itmax} ]; then
     echo It Max Reached, Exiting
     exit 10
 fi
