@@ -1,3 +1,2 @@
-This Is where I am storing code for the conventional 10 year implementation of AA. This code needs to be edited depending on application to ensure that all directories are pointing to the right place, using the right restart year ect.
-
-This is the implementation that was used for all 10 year experiments performed for my Honours
+These scripts are ddesigned to work in Co-ordination with the Matlab Anderson Acceleration alogorithm that originates from Khatiwala 2023 (https://doi.org/10.1029/2022MS003447). They are based on work done by David Hutchinson to implement Anderson Acceleration to WOMBAT in ACCESS-ESM 1.5. 
+This is the implementation that was used for all 10 year single vector experiments performed for my Honours
